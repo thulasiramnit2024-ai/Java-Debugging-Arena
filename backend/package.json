@@ -5,6 +5,7 @@
     "dev": "node --watch server.js",
     "start": "node server.js",
     "seed": "node scripts/seed.js",
+    "cleanup-dummy": "node scripts/cleanup-dummy.js",
     "test": "node --test"
   },
   "dependencies": {
