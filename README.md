@@ -15,3 +15,7 @@ Full-stack React, Express, Socket.IO and MongoDB competition platform.
 cd backend
 npm run seed
 ```
+
+## Render frontend build
+
+For a Render Static Site with the repository root as the Root Directory, use `npm run build` as the Build Command and `frontend/dist` as the Publish Directory. The build script installs the frontend development dependencies, including Vite, before building.
