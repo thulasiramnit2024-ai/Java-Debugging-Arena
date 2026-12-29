@@ -16,6 +16,14 @@ cd backend
 npm run seed
 ```
 
-## Render frontend build
+## Render deployment
 
-For a Render Static Site with the repository root as the Root Directory, use `npm run build` as the Build Command and `frontend/dist` as the Publish Directory. The build script installs the frontend development dependencies, including Vite, before building.
+Deploy the backend and frontend as separate Render services:
+
+1. Create a **Web Service** from this repository for the backend. Set **Root Directory** to `backend`, **Build Command** to `npm ci`, and **Start Command** to `npm start`.
+2. Add backend environment variables: `MONGODB_URI` (your MongoDB Atlas connection string), `JWT_SECRET` (a long random secret), and `CLIENT_ORIGIN` (the frontend's Render URL, added after creating the static site). Add `JUDGE0_KEY` and `JUDGE0_HOST` if code execution is needed.
+3. Create a **Static Site** from the same repository. Leave **Root Directory** blank, set **Build Command** to `npm run build`, and **Publish Directory** to `frontend/dist`.
+4. Set the static site's `VITE_API_URL` environment variable to the backend's Render URL, for example `https://your-api.onrender.com` (no `/api` suffix). Save and redeploy the static site.
+5. Set the backend's `CLIENT_ORIGIN` to the static site's exact `https://...onrender.com` URL and redeploy the backend.
+
+The frontend build installs its own dependencies, including Vite. MongoDB Atlas must allow connections from the backend service.
